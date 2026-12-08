@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Afghan Food Quiz</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+<h1>Afghan Food Quiz</h1>
+<p>Five questions. How well do you know these dishes?</p>
+<div class="menu">
+<a href="index.html">Home</a>
+<a href="qabli-palau.html">Qabli Palau</a>
+<a href="mantu.html">Mantu</a>
+<a href="bolani.html">Bolani</a>
+<a href="about.html">About</a>
+<a href="quiz.html" class="active">Quiz</a>
+<a href="contact.html">Contact</a>
+</div>
+</header>
+
+<main>
+<div class="panel">
+<h2>Questions</h2>
+<form id="quizForm">
+
+            <h3>1. Which dish is the national dish of Afghanistan?</h3>
+            <label>
+                <input type="radio" name="q1" value="A"> A) Mantu
+            </label>
+            <label>
+                <input type="radio" name="q1" value="B"> B) Qabli Palau
+            </label>
+            <label>
+                <input type="radio" name="q1" value="C"> C) Bolani
+            </label>
+
+            <h3>2. Which dish is a crispy stuffed flatbread?</h3>
+            <label>
+                <input type="radio" name="q2" value="A"> A) Bolani
+            </label>
+            <label>
+                <input type="radio" name="q2" value="B"> B) Mantu
+            </label>
+            <label>
+                <input type="radio" name="q2" value="C"> C) Qabli Palau
+            </label>
+
+            <h3>3. How are Mantu cooked?</h3>
+            <label>
+                <input type="radio" name="q3" value="A"> A) Baked
+            </label>
+            <label>
+                <input type="radio" name="q3" value="B"> B) Grilled
+            </label>
+            <label>
+                <input type="radio" name="q3" value="C"> C) Steamed
+            </label>
+
+            <h3>4. What is Qabli Palau topped with?</h3>
+            <label>
+                <input type="radio" name="q4" value="A"> A) Carrots, raisins and nuts
+            </label>
+            <label>
+                <input type="radio" name="q4" value="B"> B) Cheese and olives
+            </label>
+            <label>
+                <input type="radio" name="q4" value="C"> C) Eggs and peppers
+            </label>
+
+            <h3>5. What sauce is served with Mantu?</h3>
+            <label>
+                <input type="radio" name="q5" value="A"> A) Mayonnaise
+            </label>
+            <label>
+                <input type="radio" name="q5" value="B"> B) Garlic yogurt
+            </label>
+            <label>
+                <input type="radio" name="q5" value="C"> C) Chocolate
+            </label>
+
+            <button type="button" onclick="checkAnswers()">Submit Answers</button>
+
+        </form>
+
+        <div id="result"></div>
+<div id="result"></div>
+</div>
+</main>
+
+<footer>
+<p>Made with love</p>
+</footer>
+
+<script>
+function checkAnswers() {
+
+// Store the correct answers
+const correctAnswers = {
+q1: "B",
+q2: "A",
+q3: "C",
+q4: "A",
+q5: "B"
+};
+
+let score = 0;
+
+// Check each question
+for (let question in correctAnswers) {
+let selectedAnswer = document.querySelector(
+'input[name="' + question + '"]:checked'
+);
+if (selectedAnswer && selectedAnswer.value === correctAnswers[question]) {
+score++;
+}
+}
+
+// Display the score
+let result = document.getElementById("result");
+let message = "";
+
+if (score === 5) {
+message = "Excellent! You really know your Afghan food!";
+}
+else if (score >= 3) {
+message = "Good job! You know quite a bit about Afghan food!";
+}
+else {
+message = "Keep learning! Read the recipes and try again!";
+}
+
+result.innerHTML = "<h2>Your Score: " + score + "/5</h2><p>" + message + "</p>";
+}
+</script>
+
+</body>
+</html>
